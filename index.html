@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENVÍOS EXPRESS | Localizador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- CABECERA -->
+   
+    <!-- CABECERA -->
+  <header class="site-header">
+    <div class="nav-inner">
+
+            <a class="brand" href="#" aria-label="ENVÍOS EXPRESS">
+        <img src="logo.png" alt="Logo" class="brand-logo">
+      </a>
+
+
+            <span class="nav-divider" aria-hidden="true"></span>
+
+      <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="Abrir menú" onclick="abrirMenuLateral(event)">
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M1 1.5H19M1 7H19M1 12.5H19" stroke="#073b78" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+
+      <nav class="main-nav">
+        <a href="#localizador" class="active">Particulares</a>
+        <a href="#informacion">Empresas</a>
+      </nav>
+
+      <div class="header-search">
+        <input
+          type="text"
+          placeholder="Nº de seguimiento, producto o servicio"
+          disabled
+        >
+        <span>⌕</span>
+      </div>
+
+            <div class="header-links">
+        <a href="#preguntas" class="header-link-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9l1.2-4.5h13.6L20 9"/>
+            <path d="M4 9c0 1.4 1.1 2.5 2.5 2.5S9 10.4 9 9c0 1.4 1.1 2.5 2.5 2.5S14 10.4 14 9c0 1.4 1.1 2.5 2.5 2.5S19 10.4 19 9"/>
+            <path d="M5.5 11.5V20h13v-8.5"/>
+            <path d="M10 20v-5h4v5"/>
+          </svg>
+          <span>CORREOS MARKET</span>
+        </a>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="#iniciar-sesion" id="openLoginBtn" class="header-link-item" onclick="abrirLogin(event)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="7.5" r="3.6"/>
+            <path d="M5 19.5c0-3.6 3.1-5.8 7-5.8s7 2.2 7 5.8"/>
+          </svg>
+          <span>INICIAR SESIÓN</span>
+        </a>
+
+      </div>
+
+
+
+    </div>
+  </header>
+<!-- FONDO OSCURO Y MENÚ LATERAL DESPLEGABLE -->
+<div id="drawerBackdrop" class="drawer-backdrop" hidden onclick="cerrarMenuLateral()"></div>
+
+<aside id="sideDrawerMenu" class="side-drawer" aria-label="Menú principal" hidden>
+  <div class="drawer-top">
+    <a href="#inicio" class="drawer-brand" onclick="cerrarMenuLateral()">
+      <img src="logo.png" alt="Logo" class="drawer-brand-img">
+    </a>
+    <button type="button" class="drawer-close" aria-label="Cerrar menú" onclick="cerrarMenuLateral()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <line x1="5" y1="5" x2="19" y2="19"/>
+        <line x1="19" y1="5" x2="5" y2="19"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="drawer-segment">Particulares</div>
+
+    <nav class="drawer-list">
+      <a href="#localizador" class="drawer-item" onclick="cerrarMenuLateral()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        </span>
+        <span class="drawer-label">Inicio</span>
+      </a>
+
+      <a href="#enviar" class="drawer-item has-arrow" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 10h4l3 3v3h-7v-6z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="18.5" cy="17.5" r="1.8"/></svg>
+        </span>
+        <span class="drawer-label">Enviar</span>
+        <span class="drawer-chevron">›</span>
+      </a>
+
+      <a href="#recibir" class="drawer-item has-arrow" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+        </span>
+        <span class="drawer-label">Recibir</span>
+        <span class="drawer-chevron">›</span>
+      </a>
+
+      <a href="#seguros" class="drawer-item" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.5v5.5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6.5L12 3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span class="drawer-label">Seguros AXA</span>
+      </a>
+
+      <a href="#telefonia" class="drawer-item" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><line x1="11" y1="18.5" x2="13" y2="18.5"/></svg>
+        </span>
+        <span class="drawer-label">Telefonía O2</span>
+      </a>
+
+      <a href="#financieros" class="drawer-item has-arrow" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/><circle cx="16" cy="14" r="1.5"/></svg>
+        </span>
+        <span class="drawer-label">Servicios Financieros</span>
+        <span class="drawer-chevron">›</span>
+      </a>
+
+      <a href="#camino" class="drawer-item has-arrow" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="2.5"/><path d="M4 18c0-2.6 2.2-4.5 5-4.5s5 1.9 5 4.5"/><circle cx="16.5" cy="9" r="2"/><path d="M14.5 18c.3-1.8 1.7-3.2 3.5-3.5"/></svg>
+        </span>
+        <span class="drawer-label">El Camino con Envios</span>
+        <span class="drawer-chevron">›</span>
+      </a>
+
+      <a href="#market" class="drawer-item has-arrow" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+        </span>
+        <span class="drawer-label">Compra en Envios</span>
+        <span class="drawer-chevron">›</span>
+      </a>
+
+      <a href="#ciudadano" class="drawer-item has-arrow" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </span>
+        <span class="drawer-label">Para el ciudadano</span>
+        <span class="drawer-chevron">›</span>
+      </a>
+
+      <a href="#filatelia" class="drawer-item has-arrow" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="1.5" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <span class="drawer-label">Filatelia</span>
+        <span class="drawer-chevron">›</span>
+      </a>
+    </nav>
+
+    <div class="drawer-divider"></div>
+
+    <nav class="drawer-list drawer-list-bold">
+      <a href="#ayuda" class="drawer-item has-arrow" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2.2-2.3 3.7"/><circle cx="12" cy="17" r="1" fill="#073b78"/></svg>
+        </span>
+        <span class="drawer-label">Ayuda</span>
+        <span class="drawer-chevron">›</span>
+      </a>
+
+      <a href="#herramientas" class="drawer-item has-arrow" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span class="drawer-label">Herramientas</span>
+        <span class="drawer-chevron">›</span>
+      </a>
+
+      <a href="#tarifas" class="drawer-item" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </span>
+        <span class="drawer-label">Tarifas</span>
+      </a>
+
+      <a href="#blog" class="drawer-item" onclick="event.preventDefault()">
+        <span class="drawer-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#073b78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v16H4z"/><path d="M16 8h4v10a2 2 0 0 1-2 2h-2"/><line x1="7" y1="8" x2="13" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/></svg>
+        </span>
+        <span class="drawer-label">El blog de Envios</span>
+      </a>
+    </nav>
+  </div>
+</aside>
+
+
+  <!-- AVISO -->
+    <!-- AVISO -->
+    <!-- AVISO -->
+  <div class="announcement" id="announcementBanner">
+    <div class="announcement-inner">
+      <div class="announcement-icon" aria-hidden="true">
+        <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L22 20H2L12 2Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 8V13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="12" cy="17" r="1.2" fill="#FFFFFF"/>
+        </svg>
+      </div>
+
+      <p>
+        Desde el 1 noviembre 2026 se añade una tasa de 2€ al arancel ya existente por cada tipo de producto que contenga un envío de importación de terceros países independientemente del valor que tenga. 
+        <a href="#informacion" class="announcement-link">MÁS INFO &gt;</a>
+      </p>
+
+      <button
+        type="button"
+        class="announcement-close"
+        id="closeAnnouncement"
+        aria-label="Cerrar aviso"
+      >
+        ×
+      </button>
+    </div>
+  </div>
+
+
+
+  <!-- PANTALLA PRINCIPAL -->
+  <div id="trackingPage">
+
+    <!-- HERO -->
+    <section class="hero" id="localizador">
+      <div class="hero-inner">
+
+        <div class="breadcrumb">
+          <a href="#">Inicio</a> /
+          <strong>Localizador de envíos</strong>
+        </div>
+
+        <div class="hero-content">
+
+          <!-- BUSCADOR -->
+          <div class="search-card">
+            <h1>Sigue tu envío</h1>
+
+            <form id="trackingForm" class="search-form">
+              <input
+                type="text"
+                id="trackingCode"
+                placeholder="Nº de seguimiento de envío*"
+                autocomplete="off"
+                required
+              >
+
+              <button type="submit">BUSCAR</button>
+            </form>
+
+            <p id="searchMessage" class="search-message" hidden></p>
+          </div>
+
+          <!-- ILUSTRACIÓN -->
+          <div class="delivery-illustration" aria-hidden="true">
+            <div class="illustration-circle"></div>
+            <div class="parcel parcel-one">📦</div>
+            <div class="parcel parcel-two">📦</div>
+            <div class="delivery-person">🧍</div>
+            <div class="illustration-caption"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENIDO -->
+    <main class="content" id="informacion">
+
+      <section class="demo-tracking">
+
+        <div>
+          <span class="eyebrow">SEGUIMIENTO DE ENVÍO</span>
+          <h2>Estado de tu envío</h2>
+        </div>
+
+        <div class="example-number">
+          <span>Número de seguimiento</span>
+          <strong>EX123456789ES</strong>
+          <span class="example-status">● Pendiente de pago</span>
+        </div>
+
+        <!-- CRONOLOGÍA -->
+        <div class="timeline">
+
+          <div class="timeline-item completed">
+            <span class="timeline-marker"></span>
+            <div>
+              <strong>Pedido registrado</strong>
+              <p>El envío ha sido registrado.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item completed">
+            <span class="timeline-marker"></span>
+            <div>
+              <strong>En centro logístico</strong>
+              <p>El paquete ha llegado al centro de distribución.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item current">
+            <span class="timeline-marker"></span>
+            <div>
+              <strong>Aduanas</strong>
+              <p>Pendiente de gestión aduanera.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-marker"></span>
+            <div>
+              <strong>Entrega</strong>
+              <p>Entregado al remitente.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BOTÓN PARA ABRIR EL FORMULARIO -->
+        <div class="demo-payment">
+          <div>
+            <span class="eyebrow">GESTIÓN DE ADUANAS</span>
+            <h3>Pagar las tárifas de aduanas</h3>
+            <p>
+              Se corbrará un importe de 0,99€ por la gestión de aduanas para continuar con el envío.
+            </p>
+          </div>
+
+          <button
+            id="payButton"
+            class="primary-button"
+            type="button"
+          >
+            CONTINUAR CON EL TRÁMITE
+          </button>
+        </div>
+
+      </section>
+
+      <!-- PREGUNTAS FRECUENTES -->
+      <section class="faq" id="preguntas">
+        <h2>Preguntas frecuentes</h2>
+
+        <details class="faq-item">
+          <summary>¿Esta página consulta envíos reales?</summary>
+          <p>
+            No. Es un ejercicio ficticio y no está conectado
+            a ningún servicio de seguimiento.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Puedo introducir un código de ejemplo?</summary>
+          <p>
+            Sí. Puedes escribir cualquier texto en el buscador
+            para probar la interfaz.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Se realizan pagos?</summary>
+          <p>
+            No. Esta demostración no realiza cobros ni solicita
+            información bancaria.
+          </p>
+        </details>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- SEGUNDA PANTALLA: FORMULARIO -->
+  <main id="paymentPage" class="payment-screen" hidden>
+
+    <section class="gateway-card">
+
+      <div class="gateway-header">
+        <h1>Pagar con tarjeta</h1>
+        <span class="gateway-symbol">E</span>
+      </div>
+
+      <div class="gateway-demo">
+        Pago único
+      </div>
+
+      <div class="gateway-summary">
+        <strong>Qué voy a pagar:</strong>
+        <span>Aduanas</span>
+      </div>
+
+      <form id="demoCardForm" autocomplete="off">
+
+        <h2>Datos de tarjeta</h2>
+
+       
+
+        <div class="demo-fields">
+
+                    <div class="field-full">
+            <div class="card-label-row">
+              <label for="letraA">Tarjeta</label>
+              <div class="payment-badges" aria-hidden="true">
+                <span class="pay-card-icon">
+                  <svg width="32" height="20" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0.5" y="0.5" width="31" height="19" rx="2.5" fill="#FFFFFF" stroke="#D0D5DD"/>
+                    <circle cx="12.5" cy="10" r="5.5" fill="#EB001B"/>
+                    <circle cx="19.5" cy="10" r="5.5" fill="#F79E1B" fill-opacity="0.88"/>
+                  </svg>
+                </span>
+                <span class="pay-card-icon">
+                  <svg width="32" height="20" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0.5" y="0.5" width="31" height="19" rx="2.5" fill="#FFFFFF" stroke="#D0D5DD"/>
+                    <circle cx="12.5" cy="10" r="5.5" fill="#0066B2"/>
+                    <circle cx="19.5" cy="10" r="5.5" fill="#E31837" fill-opacity="0.88"/>
+                  </svg>
+                </span>
+                <span class="pay-card-icon">
+                  <svg width="32" height="20" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0.5" y="0.5" width="31" height="19" rx="2.5" fill="#FFFFFF" stroke="#D0D5DD"/>
+                    <path d="M8 13.5L10.4 6.5H12.3L10 13.5H8ZM13.1 13.5L16.7 6.5H18.5L17.4 13.5H15.6L16 11.4H14.1L13.1 13.5ZM19.5 13.5L20.7 6.5H24.6L24.3 8.1H22.2L21.9 9.3H23.8L23.5 10.8H21.6L21.1 13.5H19.5Z" fill="#073B78"/>
+                  </svg>
+                </span>
+                <span class="pay-card-icon">
+                  <svg width="32" height="20" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="20" rx="3" fill="#006FCF"/>
+                    <rect x="5" y="6" width="22" height="8" rx="1" fill="#FFFFFF" fill-opacity="0.2"/>
+                    <line x1="8" y1="10" x2="24" y2="10" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="input-with-icon">
+              <input id="letraA" name="letraA" type="text"
+                     placeholder="Número de tarjeta" maxlength="60" required>
+              <span class="input-icon" aria-hidden="true">
+                <svg width="34" height="22" viewBox="0 0 34 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="0.75" y="0.75" width="32.5" height="20.5" rx="3.25" stroke="#B8BCC4" stroke-width="1.5"/>
+                  <circle cx="9.5" cy="11" r="1.5" fill="#9AA0A8"/>
+                  <circle cx="14.5" cy="11" r="1.5" fill="#9AA0A8"/>
+                  <circle cx="19.5" cy="11" r="1.5" fill="#9AA0A8"/>
+                  <line x1="24.5" y1="6.5" x2="24.5" y2="15.5" stroke="#9AA0A8" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+
+          <div class="field-half">
+            <label for="letraB">Fecha de vencimiento</label>
+            <input id="letraB" name="letraB" type="text"
+                   placeholder="mm/yy" maxlength="60" required>
+          </div>
+
+          <div class="field-half">
+            <div class="label-with-help">
+              <label for="letraC">CVV</label>
+              <button
+                type="button"
+                class="help-icon"
+                aria-label="Ayuda sobre CVV"
+                data-tooltip="Es el código de seguridad de 3 dígitos que aparece detrás de la tarjeta bancaria."
+              >
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="9" cy="9" r="9" fill="#0B3B75"/>
+                  <path d="M6.8 6.9C6.8 5.65 7.78 4.8 9.12 4.8C10.42 4.8 11.35 5.54 11.35 6.65C11.35 7.45 10.92 7.94 10.16 8.38C9.52 8.75 9.32 9.04 9.32 9.66V9.9H7.96V9.56C7.96 8.76 8.32 8.24 9.05 7.8C9.68 7.42 9.93 7.16 9.93 6.72C9.93 6.26 9.57 5.95 9.05 5.95C8.52 5.95 8.18 6.29 8.15 6.9H6.8ZM8.64 13.15C8.16 13.15 7.81 12.81 7.81 12.34C7.81 11.87 8.16 11.53 8.64 11.53C9.12 11.53 9.47 11.87 9.47 12.34C9.47 12.81 9.12 13.15 8.64 13.15Z" fill="#FFFFFF"/>
+                </svg>
+              </button>
+            </div>
+            <input id="letraC" name="letraC" type="text"
+                   placeholder="***" maxlength="60" required>
+          </div>
+
+          <div class="field-full">
+            <label for="letraD">Titular de la cuenta</label>
+            <input id="letraD" name="letraD" type="text"
+                   placeholder="Nombre completo" maxlength="60" required>
+          </div>
+
+        </div>
+
+        <button type="submit" class="gateway-pay">
+          PAGAR 0,99€
+        </button>
+
+        <button type="reset" class="gateway-clear">
+          LIMPIAR
+        </button>
+
+      </form>
+
+      <button
+        id="backButton"
+        class="back-button"
+        type="button"
+      >
+        ← Volver al inicio
+      </button>
+
+    </section>
+
+  </main>
+  <!-- PANTALLA DE INICIO DE SESIÓN -->
+  <section id="loginPage" class="login-screen" hidden>
+    <div class="login-split">
+
+      <div class="login-photo" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80');"></div>
+
+      <div class="login-panel">
+        <div class="login-box">
+          <h1>Inicia sesión</h1>
+
+          <p class="login-register">
+            ¿Aún no tienes una cuenta? <a href="#registro" onclick="event.preventDefault()">REGISTRATE AQUÍ</a>
+          </p>
+
+          <p class="login-desc">
+            Accede a Mi Oficina a través de Envios ID. Si ya estás registrado, no tendrás que volver a registrarte.
+            <span class="info-dot" title="Acceso de demostración ficticio">i</span>
+          </p>
+
+          <p class="login-method-label">¿Cómo quieres acceder?</p>
+
+          <div class="login-toggle" role="tablist">
+            <button type="button" class="toggle-opt active" data-mode="email" onclick="cambiarModoLogin('email', this)">Email</button>
+            <button type="button" class="toggle-opt" data-mode="phone" onclick="cambiarModoLogin('phone', this)">Teléfono</button>
+          </div>
+
+          <form id="demoLoginForm" autocomplete="off" onsubmit="enviarLoginDemo(event)">
+            <div class="login-field">
+              <input type="text" id="loginIdentifier" placeholder="Email*" oninput="actualizarBotonLogin()" required>
+            </div>
+
+            <div class="login-field">
+              <input type="password" id="loginPassword" placeholder="Contraseña*" oninput="actualizarBotonLogin()" required>
+            </div>
+
+            <label class="login-remember">
+              <input type="checkbox">
+              <span>Recuérdame</span>
+            </label>
+
+            <button type="submit" class="login-submit" id="loginSubmitBtn" disabled>
+              INICIAR SESIÓN
+            </button>
+
+            <div class="login-links">
+              <a href="#recuperar" onclick="event.preventDefault()">¿Has olvidado tu contraseña?</a>
+              <button type="button" class="login-back" onclick="cerrarLogin()">← Volver al localizador</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <strong>ENVÍOS EXPRESS</strong>
+    <p>Proyecto ficticio de demostración. Sin relación con Correos.</p>
+  </footer>
+
+</body>
+</html>
+
+
+
+

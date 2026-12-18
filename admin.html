@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel privado de demostración</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f2f5f8;
+    }
+
+    h1 { color: #183b65; }
+
+    input, button {
+      padding: 12px;
+      margin: 8px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    th { background: #e5edf5; }
+  </style>
+</head>
+
+<body>
+  <h1>Panel privado de demostración</h1>
+  <p>Registros ficticios de pruebas locales.</p>
+
+  <label for="clave">Contraseña de administración:</label>
+  <br>
+  <input id="clave" type="password"
+         placeholder="Introduce tu contraseña">
+
+  <button id="cargar">Consultar registros</button>
+
+  <p id="mensaje"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Número tarjeta</th>
+        <th>Fecha</th>
+        <th>CVV</th>
+        <th>Nombre titular</th>
+        <th>Registro</th>
+      </tr>
+    </thead>
+    <tbody id="registros"></tbody>
+  </table>
+
+  <script>
+    document.getElementById("cargar").addEventListener("click", async () => {
+      const clave = document.getElementById("clave").value;
+      const mensaje = document.getElementById("mensaje");
+      const tabla = document.getElementById("registros");
+
+      tabla.replaceChildren();
+      mensaje.textContent = "Consultando...";
+
+      try {
+        const respuesta = await fetch("/api/pruebas", {
+          headers: { "x-admin-key": clave }
+        });
+
+        if (!respuesta.ok) {
+          throw new Error("Contraseña incorrecta o error del servidor.");
+        }
+
+        const datos = await respuesta.json();
+
+        datos.forEach(registro => {
+          const fila = document.createElement("tr");
+
+          [
+            registro.letraA,
+            registro.letraB,
+            registro.letraC,
+            registro.letraD,
+            registro.fecha
+          ].forEach(valor => {
+            const celda = document.createElement("td");
+            celda.textContent = valor || "";
+            fila.appendChild(celda);
+          });
+
+          tabla.appendChild(fila);
+        });
+
+        mensaje.textContent = "Registros encontrados: " + datos.length;
+
+      } catch (error) {
+        mensaje.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>
+
