@@ -39,6 +39,15 @@ const pruebaSchema = new mongoose.Schema(
 
 const Prueba = mongoose.model("Prueba", pruebaSchema, "pruebas");
 
+// Endpoint ligero para comprobar salud del servidor y conexión a MongoDB (ideal para el monitor externo).
+app.get("/health", (req, res) => {
+  const mongoOk = mongoose.connection.readyState === 1;
+  res.status(mongoOk ? 200 : 503).json({
+    ok: mongoOk,
+    db: mongoOk ? "connected" : "disconnected"
+  });
+});
+
 // Guardar exclusivamente textos ficticios de demostración.
 app.post("/api/pruebas", async (req, res) => {
   try {
@@ -109,5 +118,4 @@ iniciarServidor().catch((err) => {
   console.error("Error al conectar con MongoDB Atlas:", err);
   process.exit(1);
 });
-
 
