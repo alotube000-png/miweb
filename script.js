@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     searchMessage.textContent =
-      "Estás consultando un envío de demostración.";
+      "Estás consultando los detalles de tu envío.";
 
     searchMessage.hidden = false;
   });
